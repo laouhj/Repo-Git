@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de la spécialité</title>
+
+    <style>
+        :root {
+            --primary: #0d9488;
+            --primary-dark: #0f766e;
+            --primary-light: #ccfbf1;
+            --bg-start: #0f766e;
+            --bg-end: #0e7490;
+            --text: #134e4a;
+            --muted: #64748b;
+            --info-bg: #f0fdfa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            padding: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 18px;
+            border-top: 6px solid var(--primary);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--text);
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .info {
+            background: var(--info-bg);
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .value {
+            color: var(--text);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(13, 148, 136, 0.35);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">🩺</div>
+
+        <h1>Détails de la spécialité</h1>
+        <p class="subtitle">Informations sur la spécialité sélectionnée</p>
+
+        <div class="info">
+            <p class="label">Nom de la spécialité</p>
+            <p class="value">{{ specialty.name }}</p>
+        </div>
+
+        <div class="info">
+            <p class="label">Identifiant</p>
+            <p class="value">#{{ specialty.pk }}</p>
+        </div>
+
+        <a href="{% url 'list_specialties' %}" class="btn">
+            ← Retour à la liste
+        </a>
+
+    </div>
+
+</body>
+</html>

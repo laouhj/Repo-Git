@@ -1,5 +1,5 @@
 """
-URL configuration for monprojet project.
+URL configuration for MonProjet project.
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/5.2/topics/http/urls/
@@ -15,8 +15,21 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
+from django.views.generic import RedirectView
+from AccountApp.views import ListSpecialtyView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path(
+        '',
+        RedirectView.as_view(pattern_name='list_specialties', permanent=False),
+        name='root',
+    ),
+    path(
+        'account/specialties/',
+        ListSpecialtyView.as_view(),
+        name='account_list_specialties',
+    ),
+    path('', include('AccountApp.urls')),
 ]
