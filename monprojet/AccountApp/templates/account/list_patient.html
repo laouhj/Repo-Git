@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients | ClinicaVie</title>
+
+    <style>
+        :root {
+            --bordeaux: #6d1a2b;
+            --bordeaux-dark: #4f1020;
+            --bordeaux-soft: #f3e3e5;
+            --creme: #f8f1e4;
+            --creme-light: #fcf8f0;
+            --creme-border: #e8dcc6;
+            --text: #3a1a22;
+            --muted: #8a7178;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--creme);
+            color: var(--text);
+        }
+
+        .navbar {
+            min-height: 75px;
+            background: var(--creme-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 8%;
+            border-bottom: 1px solid var(--creme-border);
+            box-shadow: 0 3px 15px rgba(109, 26, 43, 0.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--bordeaux);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            background: var(--bordeaux);
+            color: var(--creme);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .welcome-user {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--bordeaux-dark);
+            background: var(--creme);
+            border: 1px solid var(--creme-border);
+            padding: 8px 14px;
+            border-radius: 10px;
+        }
+
+        .logout-btn {
+            background: var(--bordeaux-soft);
+            color: var(--bordeaux);
+            border: none;
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .logout-btn:hover {
+            background: var(--bordeaux);
+            color: var(--creme);
+        }
+
+        .nav-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .main {
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, var(--bordeaux-dark), var(--bordeaux));
+            color: var(--creme);
+            padding: 38px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 12px 30px rgba(109, 26, 43, 0.2);
+        }
+
+        .welcome h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #e9d3d6;
+            font-size: 14px;
+        }
+
+        .welcome-icon {
+            font-size: 75px;
+            opacity: 0.8;
+        }
+
+        .content-card {
+            background: var(--creme-light);
+            margin-top: 28px;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid var(--creme-border);
+            box-shadow: 0 5px 25px rgba(109, 26, 43, 0.06);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 21px;
+            color: var(--bordeaux-dark);
+        }
+
+        .section-header p {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .patient-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .patient-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--creme);
+            border: 1px solid var(--creme-border);
+            padding: 14px 18px;
+            border-radius: 13px;
+            transition: 0.3s;
+        }
+
+        .patient-item:hover {
+            border-color: var(--bordeaux);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(109, 26, 43, 0.12);
+        }
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: var(--bordeaux-dark);
+            min-width: 0;
+        }
+
+        .patient-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--bordeaux-soft);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .rdv-btn {
+            background: var(--bordeaux-soft);
+            color: var(--bordeaux);
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: 0.25s;
+        }
+
+        .rdv-btn:hover {
+            background: var(--bordeaux);
+            color: var(--creme);
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 45px 20px;
+            color: var(--muted);
+            background: var(--creme);
+            border: 1px solid var(--creme-border);
+            border-radius: 13px;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 25px;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                padding: 12px 5%;
+            }
+
+            .main {
+                margin-top: 30px;
+            }
+
+            .welcome {
+                padding: 27px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .welcome-icon {
+                font-size: 48px;
+            }
+
+            .patient-list {
+                grid-template-columns: 1fr;
+            }
+
+            .content-card {
+                padding: 22px;
+            }
+
+            .section-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .patient-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .rdv-btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            ClinicaVie
+        </div>
+
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+                <span class="welcome-user">Welcome {{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            {% else %}
+                <span class="nav-label">Espace de gestion médicale</span>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="main">
+
+        <section class="welcome">
+            <div>
+                <h1>Liste des patients</h1>
+                <p>Consultez les patients et accédez à leurs rendez-vous.</p>
+            </div>
+            <div class="welcome-icon">🧑‍⚕️</div>
+        </section>
+
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Nos patients</h2>
+                    <p>Cliquez sur « Ses rendez-vous » pour voir l'historique d'un patient.</p>
+                </div>
+            </div>
+
+            <ul class="patient-list">
+                {% for d in patients %}
+                    <li class="patient-item">
+                        <span class="patient-info">
+                            <span class="patient-icon">👤</span>
+                            {{ d.username }}
+                        </span>
+
+                        <a href="{% url 'listeRendezVousByPatient' d.id %}" class="rdv-btn">
+                            Ses rendez-vous →
+                        </a>
+                    </li>
+                {% empty %}
+                    <li class="empty">
+                        <div class="empty-icon">📋</div>
+                        <h3>Aucun patient trouvé.</h3>
+                        <p>Aucun dossier patient n'est disponible pour le moment.</p>
+                    </li>
+                {% endfor %}
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 ClinicaVie - Système de gestion médicale
+    </footer>
+
+</body>
+</html>

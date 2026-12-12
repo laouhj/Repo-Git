@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rendez-vous | ClinicaVie</title>
+
+    <style>
+        :root {
+            --bordeaux: #6d1a2b;
+            --bordeaux-dark: #4f1020;
+            --bordeaux-soft: #f3e3e5;
+            --creme: #f8f1e4;
+            --creme-light: #fcf8f0;
+            --creme-border: #e8dcc6;
+            --text: #3a1a22;
+            --muted: #8a7178;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--creme);
+            color: var(--text);
+        }
+
+        .navbar {
+            height: 75px;
+            background: var(--creme-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            border-bottom: 1px solid var(--creme-border);
+            box-shadow: 0 3px 15px rgba(109, 26, 43, 0.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--bordeaux);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            background: var(--bordeaux);
+            color: var(--creme);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .nav-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .main {
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, var(--bordeaux-dark), var(--bordeaux));
+            color: var(--creme);
+            padding: 38px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 12px 30px rgba(109, 26, 43, 0.2);
+        }
+
+        .welcome h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #e9d3d6;
+            font-size: 14px;
+        }
+
+        .welcome-icon {
+            font-size: 75px;
+            opacity: 0.8;
+        }
+
+        .content-card {
+            background: var(--creme-light);
+            margin-top: 28px;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid var(--creme-border);
+            box-shadow: 0 5px 25px rgba(109, 26, 43, 0.06);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 21px;
+            color: var(--bordeaux-dark);
+        }
+
+        .section-header p {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .back-btn {
+            background: var(--bordeaux-soft);
+            color: var(--bordeaux);
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .back-btn:hover {
+            background: var(--bordeaux);
+            color: var(--creme);
+        }
+
+        .rdv-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .rdv-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: var(--creme);
+            border: 1px solid var(--creme-border);
+            padding: 18px 20px;
+            border-radius: 13px;
+            transition: 0.3s;
+        }
+
+        .rdv-item:hover {
+            border-color: var(--bordeaux);
+            box-shadow: 0 6px 15px rgba(109, 26, 43, 0.12);
+        }
+
+        .rdv-main {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .rdv-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--bordeaux-soft);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .rdv-title {
+            font-weight: 700;
+            color: var(--bordeaux-dark);
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .rdv-meta {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--bordeaux-soft);
+            color: var(--bordeaux);
+            white-space: nowrap;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: var(--muted);
+            background: var(--creme);
+            border: 1px solid var(--creme-border);
+            border-radius: 13px;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 25px;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .main {
+                margin-top: 30px;
+            }
+
+            .welcome {
+                padding: 27px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .welcome-icon {
+                font-size: 48px;
+            }
+
+            .content-card {
+                padding: 22px;
+            }
+
+            .section-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .back-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .rdv-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            ClinicaVie
+        </div>
+        <div class="nav-label">Espace de gestion médicale</div>
+    </nav>
+
+    <main class="main">
+
+        <section class="welcome">
+            <div>
+                <h1>Liste des rendez-vous{% if patient %} — {{ patient.username }}{% endif %}</h1>
+                <p>Consultez les rendez-vous planifiés pour ce patient.</p>
+            </div>
+            <div class="welcome-icon">📅</div>
+        </section>
+
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Rendez-vous du patient</h2>
+                    <p>Détails, date et statut de chaque rendez-vous.</p>
+                </div>
+
+                <a href="{% url 'listepatients' %}" class="back-btn">
+                    ← Retour aux patients
+                </a>
+            </div>
+
+            <ul class="rdv-list">
+                {% for rdv in listerendezvous %}
+                    <li class="rdv-item">
+                        <div class="rdv-main">
+                            <span class="rdv-icon">🩺</span>
+                            <div>
+                                <div class="rdv-title">{{ rdv.reason }}</div>
+                                <div class="rdv-meta">
+                                    {{ rdv.appointment_date }} • Dr. {{ rdv.doctor }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <span class="status-badge">
+                            {{ rdv.get_status_display|default:rdv.status }}
+                        </span>
+                    </li>
+                {% empty %}
+                    <li class="empty">
+                        <div class="empty-icon">📋</div>
+                        <h3>Aucun rendez-vous pour ce patient.</h3>
+                        <p>Aucun rendez-vous n'est enregistré pour le moment.</p>
+                    </li>
+                {% endfor %}
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 ClinicaVie - Système de gestion médicale
+    </footer>
+
+</body>
+</html>

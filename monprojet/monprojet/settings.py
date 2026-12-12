@@ -56,7 +56,7 @@ ROOT_URLCONF = 'monprojet.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'AccountApp' / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -125,3 +125,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 AUTH_USER_MODEL = 'AccountApp.User'
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'listepatients'
+LOGOUT_REDIRECT_URL = 'login'

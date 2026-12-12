@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liste des spécialités</title>
+    <title>Spécialités | ClinicaVie</title>
 
     <style>
         :root {
-            --primary: #0d9488;
-            --primary-dark: #0f766e;
-            --primary-light: #ccfbf1;
-            --bg-start: #0f766e;
-            --bg-end: #0e7490;
-            --text: #134e4a;
-            --muted: #64748b;
-            --item-bg: #f0fdfa;
+            --bordeaux: #6d1a2b;
+            --bordeaux-dark: #4f1020;
+            --bordeaux-soft: #f3e3e5;
+            --creme: #f8f1e4;
+            --creme-light: #fcf8f0;
+            --creme-border: #e8dcc6;
+            --text: #3a1a22;
+            --muted: #8a7178;
         }
 
         * {
@@ -26,113 +26,292 @@
 
         body {
             min-height: 100vh;
-            background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
-            padding: 50px 20px;
+            background: var(--creme);
+            color: var(--text);
         }
 
-        .container {
-            max-width: 750px;
-            margin: auto;
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 18px;
-            border-top: 6px solid var(--primary);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        .navbar {
+            height: 75px;
+            background: var(--creme-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            border-bottom: 1px solid var(--creme-border);
+            box-shadow: 0 3px 15px rgba(109, 26, 43, 0.06);
         }
 
-        .header {
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--bordeaux);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            background: var(--bordeaux);
+            color: var(--creme);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .nav-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .main {
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, var(--bordeaux-dark), var(--bordeaux));
+            color: var(--creme);
+            padding: 38px;
+            border-radius: 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            gap: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 12px 30px rgba(109, 26, 43, 0.2);
+        }
+
+        .welcome h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #e9d3d6;
+            font-size: 14px;
+        }
+
+        .welcome-icon {
+            font-size: 75px;
+            opacity: 0.8;
+        }
+
+        .content-card {
+            background: var(--creme-light);
+            margin-top: 28px;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid var(--creme-border);
+            box-shadow: 0 5px 25px rgba(109, 26, 43, 0.06);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             flex-wrap: wrap;
-            margin-bottom: 30px;
+            gap: 15px;
+            margin-bottom: 25px;
         }
 
-        h1 {
-            color: var(--text);
-            font-size: 27px;
+        .section-header h2 {
+            font-size: 21px;
+            color: var(--bordeaux-dark);
         }
 
-        .subtitle {
+        .section-header p {
+            font-size: 13px;
             color: var(--muted);
-            margin-top: 8px;
+            margin-top: 5px;
         }
 
         .add-btn {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 12px 18px;
+            background: var(--bordeaux);
+            color: var(--creme);
             text-decoration: none;
-            border-radius: 9px;
+            padding: 12px 19px;
+            border-radius: 10px;
+            font-size: 14px;
             font-weight: 600;
             transition: 0.3s;
         }
 
         .add-btn:hover {
+            background: var(--bordeaux-dark);
             transform: translateY(-3px);
-            box-shadow: 0 7px 18px rgba(13, 148, 136, 0.35);
+            box-shadow: 0 6px 15px rgba(109, 26, 43, 0.25);
         }
 
         .specialty-list {
             list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
         }
 
-        .specialty-list li {
-            margin-bottom: 12px;
-        }
-
-        .specialty-list li a {
+        .specialty-item {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: var(--item-bg);
-            padding: 18px 20px;
-            border-radius: 10px;
-            text-decoration: none;
-            color: var(--text);
-            font-weight: 600;
-            border-left: 4px solid var(--primary);
+            gap: 12px;
+            background: var(--creme);
+            border: 1px solid var(--creme-border);
+            padding: 12px;
+            border-radius: 13px;
             transition: 0.3s;
         }
 
-        .specialty-list li a:hover {
-            background: var(--primary-light);
-            transform: translateX(5px);
-            color: var(--primary-dark);
+        .specialty-item:hover {
+            border-color: var(--bordeaux);
+            box-shadow: 0 6px 15px rgba(109, 26, 43, 0.12);
+        }
+
+        .specialty-link {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--bordeaux-dark);
+            text-decoration: none;
+            font-weight: 600;
+            min-width: 0;
+            padding: 8px;
+        }
+
+        .specialty-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .specialty-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--bordeaux-soft);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .arrow {
-            color: var(--primary);
-            font-size: 20px;
+            color: var(--bordeaux);
+            font-size: 22px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            padding: 9px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: 0.25s;
+        }
+
+        .edit-btn {
+            background: var(--bordeaux-soft);
+            color: var(--bordeaux);
+        }
+
+        .edit-btn:hover {
+            background: #e8cdd1;
+        }
+
+        .delete-btn {
+            background: var(--bordeaux);
+            color: var(--creme);
+        }
+
+        .delete-btn:hover {
+            background: var(--bordeaux-dark);
         }
 
         .empty {
+            grid-column: 1 / -1;
             text-align: center;
-            padding: 35px;
-            background: var(--item-bg);
+            padding: 45px 20px;
             color: var(--muted);
-            border-radius: 10px;
+            background: var(--creme);
+            border: 1px solid var(--creme-border);
+            border-radius: 13px;
         }
 
         .empty-icon {
-            font-size: 35px;
-            margin-bottom: 10px;
+            font-size: 45px;
+            margin-bottom: 12px;
         }
 
-        @media (max-width: 500px) {
-            .container {
-                padding: 25px 18px;
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 25px;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                padding: 0 5%;
             }
 
-            .header {
-                flex-direction: column;
-                align-items: flex-start;
+            .main {
+                margin-top: 30px;
             }
 
-            h1 {
+            .welcome {
+                padding: 27px;
+            }
+
+            .welcome h1 {
                 font-size: 23px;
+            }
+
+            .welcome-icon {
+                font-size: 48px;
+            }
+
+            .specialty-list {
+                grid-template-columns: 1fr;
+            }
+
+            .content-card {
+                padding: 22px;
+            }
+
+            .section-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .add-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .specialty-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .action-buttons {
+                width: 100%;
+            }
+
+            .action-buttons a {
+                flex: 1;
+                text-align: center;
             }
         }
     </style>
@@ -140,41 +319,76 @@
 
 <body>
 
-    <div class="container">
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            ClinicaVie
+        </div>
+        <div class="nav-label">Espace de gestion médicale</div>
+    </nav>
 
-        <div class="header">
+    <main class="main">
+
+        <section class="welcome">
             <div>
-                <h1>🩺 Liste des spécialités</h1>
-                <p class="subtitle">Consultez toutes les spécialités disponibles</p>
+                <h1>Gestion des spécialités</h1>
+                <p>Organisez et consultez les spécialités médicales.</p>
+            </div>
+            <div class="welcome-icon">🩺</div>
+        </section>
+
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Nos spécialités médicales</h2>
+                    <p>Sélectionnez une spécialité pour consulter ses détails.</p>
+                </div>
+
+                <a href="{% url 'createSpecialty' %}" class="add-btn">
+                    + Ajouter une spécialité
+                </a>
             </div>
 
-            <a href="{% url 'createSpecialty' %}" class="add-btn">
-                + Ajouter une spécialité
-            </a>
-        </div>
+            <ul class="specialty-list">
 
-        <ul class="specialty-list">
+                {% for s in specialties %}
+                    <li class="specialty-item">
+                        <a href="{% url 'details_specialty' s.pk %}" class="specialty-link">
+                            <span class="specialty-name">
+                                <span class="specialty-icon">🩺</span>
+                                {{ s.name }}
+                            </span>
+                            <span class="arrow">→</span>
+                        </a>
 
-            {% for s in specialties %}
-                <li>
-                    <a href="{% url 'details_specialty' s.pk %}">
-                        <span>{{ s.name }}</span>
-                        <span class="arrow">→</span>
-                    </a>
-                </li>
+                        <div class="action-buttons">
+                            <a href="{% url 'updateSpecialty' s.pk %}" class="edit-btn">
+                                ✏️ Modifier
+                            </a>
 
-            {% empty %}
+                            <a href="{% url 'deleteSpecialty' s.pk %}" class="delete-btn">
+                                🗑️ Supprimer
+                            </a>
+                        </div>
+                    </li>
+                {% empty %}
+                    <li class="empty">
+                        <div class="empty-icon">📋</div>
+                        <h3>Aucune spécialité trouvée</h3>
+                        <p>Commencez par ajouter une nouvelle spécialité médicale.</p>
+                    </li>
+                {% endfor %}
 
-                <li class="empty">
-                    <div class="empty-icon">📂</div>
-                    <p>Aucune spécialité disponible.</p>
-                </li>
+            </ul>
 
-            {% endfor %}
+        </section>
 
-        </ul>
+    </main>
 
-    </div>
+    <footer class="footer">
+        © 2026 ClinicaVie - Système de gestion médicale
+    </footer>
 
 </body>
 </html>

@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Détails de la spécialité</title>
+    <title>Détails | ClinicaVie</title>
 
     <style>
         :root {
-            --primary: #0d9488;
-            --primary-dark: #0f766e;
-            --primary-light: #ccfbf1;
-            --bg-start: #0f766e;
-            --bg-end: #0e7490;
-            --text: #134e4a;
-            --muted: #64748b;
-            --info-bg: #f0fdfa;
+            --bordeaux: #6d1a2b;
+            --bordeaux-dark: #4f1020;
+            --bordeaux-soft: #f3e3e5;
+            --creme: #f8f1e4;
+            --creme-light: #fcf8f0;
+            --creme-border: #e8dcc6;
+            --text: #3a1a22;
+            --muted: #8a7178;
         }
 
         * {
@@ -26,112 +26,308 @@
 
         body {
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
-            padding: 20px;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 500px;
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 18px;
-            border-top: 6px solid var(--primary);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-        }
-
-        .icon {
-            width: 70px;
-            height: 70px;
-            background: var(--primary-light);
-            color: var(--primary-dark);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 32px;
-            margin: 0 auto 20px;
-        }
-
-        h1 {
-            text-align: center;
+            background: var(--creme);
             color: var(--text);
-            font-size: 25px;
-            margin-bottom: 12px;
         }
 
-        .subtitle {
-            text-align: center;
-            color: var(--muted);
-            margin-bottom: 30px;
+        .navbar {
+            height: 75px;
+            background: var(--creme-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            border-bottom: 1px solid var(--creme-border);
+            box-shadow: 0 3px 15px rgba(109, 26, 43, 0.06);
         }
 
-        .info {
-            background: var(--info-bg);
-            padding: 18px;
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--bordeaux);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            background: var(--bordeaux);
+            color: var(--creme);
             border-radius: 12px;
-            margin-bottom: 25px;
-            border-left: 4px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
         }
 
-        .label {
+        .nav-label {
             color: var(--muted);
             font-size: 13px;
+        }
+
+        .main {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            color: var(--bordeaux-dark);
             margin-bottom: 8px;
         }
 
-        .value {
-            color: var(--text);
-            font-size: 18px;
-            font-weight: 600;
+        .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
         }
 
-        .btn {
-            display: block;
-            text-align: center;
-            text-decoration: none;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 14px;
-            border-radius: 10px;
-            font-weight: 600;
+        .details-card {
+            background: var(--creme-light);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--creme-border);
+            box-shadow: 0 7px 30px rgba(109, 26, 43, 0.08);
+        }
+
+        .details-header {
+            background: linear-gradient(120deg, var(--bordeaux-dark), var(--bordeaux));
+            padding: 35px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            color: var(--creme);
+        }
+
+        .medical-icon {
+            width: 75px;
+            height: 75px;
+            background: rgba(248, 241, 228, 0.15);
+            border: 1px solid rgba(248, 241, 228, 0.35);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+        }
+
+        .details-header h2 {
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .details-header p {
+            color: #e9d3d6;
+            font-size: 13px;
+        }
+
+        .details-content {
+            padding: 35px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            color: var(--bordeaux-dark);
+            margin-bottom: 22px;
+        }
+
+        .info-box {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            background: var(--creme);
+            border: 1px solid var(--creme-border);
+            border-radius: 13px;
+            padding: 22px;
+            margin-bottom: 16px;
             transition: 0.3s;
         }
 
-        .btn:hover {
+        .info-box:hover {
+            border-color: var(--bordeaux);
+            background: var(--bordeaux-soft);
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            background: var(--bordeaux-soft);
+            color: var(--bordeaux);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 22px;
+        }
+
+        .info-label {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .info-value {
+            color: var(--text);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--bordeaux-soft);
+            color: var(--bordeaux);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .details-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-top: 1px solid var(--creme-border);
+            padding-top: 25px;
+            margin-top: 28px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: linear-gradient(120deg, var(--bordeaux-dark), var(--bordeaux));
+            color: var(--creme);
+            padding: 14px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 7px 18px rgba(13, 148, 136, 0.35);
+            box-shadow: 0 7px 18px rgba(109, 26, 43, 0.25);
+        }
+
+        .status {
+            color: var(--bordeaux);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 25px;
+        }
+
+        @media(max-width: 550px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .main {
+                margin-top: 30px;
+            }
+
+            .details-header {
+                padding: 25px;
+            }
+
+            .details-header h2 {
+                font-size: 19px;
+            }
+
+            .details-content {
+                padding: 23px;
+            }
+
+            .details-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .back-btn {
+                text-align: center;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            ClinicaVie
+        </div>
+        <div class="nav-label">Espace de gestion médicale</div>
+    </nav>
 
-        <div class="icon">🩺</div>
+    <main class="main">
 
-        <h1>Détails de la spécialité</h1>
-        <p class="subtitle">Informations sur la spécialité sélectionnée</p>
-
-        <div class="info">
-            <p class="label">Nom de la spécialité</p>
-            <p class="value">{{ specialty.name }}</p>
+        <div class="page-heading">
+            <h1>Détails de la spécialité</h1>
+            <p>Consultez les informations de la spécialité sélectionnée.</p>
         </div>
 
-        <div class="info">
-            <p class="label">Identifiant</p>
-            <p class="value">#{{ specialty.pk }}</p>
+        <div class="details-card">
+
+            <div class="details-header">
+                <div class="medical-icon">🩺</div>
+                <div>
+                    <h2>{{ specialty.name }}</h2>
+                    <p>Fiche de la spécialité médicale</p>
+                </div>
+            </div>
+
+            <div class="details-content">
+
+                <h3 class="section-title">
+                    Informations générales
+                </h3>
+
+                <div class="info-box">
+                    <div class="info-icon">🏥</div>
+                    <div>
+                        <p class="info-label">Nom de la spécialité</p>
+                        <p class="info-value">{{ specialty.name }}</p>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-icon">🆔</div>
+                    <div>
+                        <p class="info-label">Identifiant unique</p>
+                        <p class="info-value">#{{ specialty.pk }}</p>
+                    </div>
+                </div>
+
+                <div class="details-actions">
+                    <span class="status">● Fiche consultée</span>
+
+                    <a href="{% url 'list_specialties' %}" class="back-btn">
+                        ← Retour aux spécialités
+                    </a>
+                </div>
+
+            </div>
+
         </div>
 
-        <a href="{% url 'list_specialties' %}" class="btn">
-            ← Retour à la liste
-        </a>
+    </main>
 
-    </div>
+    <footer class="footer">
+        © 2026 ClinicaVie - Système de gestion médicale
+    </footer>
 
 </body>
 </html>

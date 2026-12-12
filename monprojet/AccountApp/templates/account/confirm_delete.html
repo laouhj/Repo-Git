@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supprimer | ClinicaVie</title>
+
+    <style>
+        :root {
+            --bordeaux: #6d1a2b;
+            --bordeaux-dark: #4f1020;
+            --bordeaux-soft: #f3e3e5;
+            --creme: #f8f1e4;
+            --creme-light: #fcf8f0;
+            --creme-border: #e8dcc6;
+            --text: #3a1a22;
+            --muted: #8a7178;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--creme);
+            color: var(--text);
+        }
+
+        .navbar {
+            height: 75px;
+            background: var(--creme-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            border-bottom: 1px solid var(--creme-border);
+            box-shadow: 0 3px 15px rgba(109, 26, 43, 0.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--bordeaux);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            background: var(--bordeaux);
+            color: var(--creme);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .nav-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .main {
+            max-width: 650px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .delete-card {
+            background: var(--creme-light);
+            border-radius: 20px;
+            padding: 45px 40px;
+            text-align: center;
+            box-shadow: 0 7px 30px rgba(109, 26, 43, 0.08);
+            border: 1px solid var(--creme-border);
+            border-top: 5px solid var(--bordeaux);
+        }
+
+        .delete-icon {
+            width: 85px;
+            height: 85px;
+            background: var(--bordeaux-soft);
+            color: var(--bordeaux);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 38px;
+            margin: 0 auto 25px;
+        }
+
+        h1 {
+            color: var(--bordeaux-dark);
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .specialty-name {
+            display: block;
+            background: var(--creme);
+            border: 1px solid var(--creme-border);
+            color: var(--bordeaux);
+            font-size: 18px;
+            font-weight: 700;
+            padding: 17px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
+
+        .warning {
+            background: var(--bordeaux-soft);
+            border: 1px solid #e3c3c8;
+            color: var(--bordeaux-dark);
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 13px;
+        }
+
+        .confirm-btn,
+        .cancel-btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .confirm-btn {
+            background: var(--bordeaux);
+            color: var(--creme);
+            border: none;
+        }
+
+        .confirm-btn:hover {
+            background: var(--bordeaux-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(109, 26, 43, 0.25);
+        }
+
+        .cancel-btn {
+            background: var(--creme);
+            color: var(--bordeaux);
+            border: 1px solid var(--creme-border);
+        }
+
+        .cancel-btn:hover {
+            background: var(--creme-border);
+            transform: translateY(-3px);
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 25px;
+        }
+
+        @media(max-width: 550px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .main {
+                margin-top: 45px;
+            }
+
+            .delete-card {
+                padding: 30px 22px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            ClinicaVie
+        </div>
+
+        <div class="nav-label">
+            Espace de gestion médicale
+        </div>
+    </nav>
+
+    <main class="main">
+
+        <div class="delete-card">
+
+            <div class="delete-icon">⚠</div>
+
+            <h1>Supprimer cette spécialité ?</h1>
+
+            <p class="subtitle">
+                Vous êtes sur le point de supprimer définitivement
+                cette spécialité médicale.
+            </p>
+
+            <span class="specialty-name">
+                🩺 {{ object.name }}
+            </span>
+
+            <div class="warning">
+                ⚠ Attention : cette action est irréversible.
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="actions">
+
+                    <button type="submit" class="confirm-btn">
+                        🗑 Confirmer la suppression
+                    </button>
+
+                    <a href="{% url 'list_specialties' %}"
+                       class="cancel-btn">
+                        ← Annuler
+                    </a>
+
+                </div>
+            </form>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 ClinicaVie - Système de gestion médicale
+    </footer>
+
+</body>
+</html>
